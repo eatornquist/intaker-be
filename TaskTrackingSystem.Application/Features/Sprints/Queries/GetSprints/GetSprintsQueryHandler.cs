@@ -32,15 +32,11 @@ public class GetSprintsQueryHandler : IRequestHandler<GetSprintsQuery, IReadOnly
         }
         else
         {
-            var teamId = await _currentUserService.GetTeamIdAsync(cancellationToken)
-                ?? throw new InvalidOperationException("User does not belong to a team.");
+            var teamIds = await _currentUserService.GetTeamIdsAsync(cancellationToken);
+            if (teamIds.Count == 0)
+                throw new InvalidOperationException("User does not belong to any team.");
 
-            var cacheKey = CacheKeys.SprintsByTeam(teamId);
-            var cached = await _cacheService.GetAsync<List<SprintListDto>>(cacheKey, cancellationToken);
-            if (cached is not null)
-                return cached.AsReadOnly();
-
-            sprints = await _sprintRepository.GetByTeamIdAsync(teamId, cancellationToken);
+            sprints = await _sprintRepository.GetByTeamIdsAsync(teamIds, cancellationToken);
 
             var now = DateTime.UtcNow;
             var result = sprints
@@ -55,8 +51,7 @@ public class GetSprintsQueryHandler : IRequestHandler<GetSprintsQuery, IReadOnly
                     TeamName: s.Team.Name))
                 .ToList();
 
-            await _cacheService.SetAsync(cacheKey, result, TimeSpan.FromMinutes(10), cancellationToken);
-
+            // Cache is skipped for multi-team members to keep cache keys simple.
             return result.AsReadOnly();
         }
 

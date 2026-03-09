@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using TaskTrackingSystem.API.Middleware;
 using TaskTrackingSystem.Application.Features.Teams.Commands.AddTeamMember;
 using TaskTrackingSystem.Application.Features.Teams.Commands.CreateTeam;
+using TaskTrackingSystem.Application.Features.Teams.Commands.RemoveTeamMember;
 using TaskTrackingSystem.Application.Features.Teams.DTOs;
 using TaskTrackingSystem.Application.Features.Teams.Queries.GetTeamMembers;
 using TaskTrackingSystem.Application.Features.Teams.Queries.GetTeams;
@@ -139,6 +140,31 @@ public class TeamsController : ControllerBase
     public async Task<IActionResult> AddMember(Guid teamId, AddTeamMemberRequest request, CancellationToken cancellationToken)
     {
         await _sender.Send(new AddTeamMemberCommand(teamId, request.Email), cancellationToken);
+        return NoContent();
+    }
+
+    /// <summary>
+    /// Remove a user from a team. Admin only.
+    /// </summary>
+    /// <remarks>
+    /// Removes the specified user from the specified team. The user's memberships in other teams are not affected.
+    /// </remarks>
+    /// <param name="teamId">The unique identifier of the team.</param>
+    /// <param name="userId">The unique identifier of the user to remove.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <response code="204">User removed from the team successfully.</response>
+    /// <response code="401">User is not authenticated.</response>
+    /// <response code="403">User does not have the Admin role.</response>
+    /// <response code="404">Team membership not found.</response>
+    [HttpDelete("{teamId:guid}/members/{userId:guid}")]
+    [Authorize(Roles = "Admin")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> RemoveMember(Guid teamId, Guid userId, CancellationToken cancellationToken)
+    {
+        await _sender.Send(new RemoveTeamMemberCommand(teamId, userId), cancellationToken);
         return NoContent();
     }
 }

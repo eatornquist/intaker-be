@@ -31,10 +31,5 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.Role)
             .HasConversion<string>()
             .HasMaxLength(20);
-
-        builder.HasOne(u => u.Team)
-            .WithMany(t => t.Members)
-            .HasForeignKey(u => u.TeamId)
-            .OnDelete(DeleteBehavior.SetNull);
     }
 }

@@ -4,5 +4,5 @@ public interface ICurrentUserService
 {
     Guid UserId { get; }
     bool IsAdmin { get; }
-    Task<Guid?> GetTeamIdAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Guid>> GetTeamIdsAsync(CancellationToken cancellationToken = default);
 }

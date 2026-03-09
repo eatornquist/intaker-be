@@ -905,9 +905,6 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<Guid?>("TeamId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<DateTime?>("UpdatedAtUtc")
                         .HasColumnType("datetime2");
 
@@ -915,8 +912,6 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("Email")
                         .IsUnique();
-
-                    b.HasIndex("TeamId");
 
                     b.ToTable("Users");
 
@@ -939,8 +934,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             FirstName = "Olivia",
                             LastName = "Reyes",
                             PasswordHash = "$2a$11$O1xLiQXLjHihe82/tilSR.G0/rF87lIT/vAziJ8qU5KEpUftJKFoW",
-                            Role = "Member",
-                            TeamId = new Guid("a0000001-0000-0000-0000-000000000002")
+                            Role = "Member"
                         },
                         new
                         {
@@ -950,8 +944,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             FirstName = "Jake",
                             LastName = "Morrison",
                             PasswordHash = "$2a$11$O1xLiQXLjHihe82/tilSR.G0/rF87lIT/vAziJ8qU5KEpUftJKFoW",
-                            Role = "Member",
-                            TeamId = new Guid("a0000001-0000-0000-0000-000000000002")
+                            Role = "Member"
                         },
                         new
                         {
@@ -961,8 +954,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             FirstName = "Grace",
                             LastName = "Lindqvist",
                             PasswordHash = "$2a$11$O1xLiQXLjHihe82/tilSR.G0/rF87lIT/vAziJ8qU5KEpUftJKFoW",
-                            Role = "Member",
-                            TeamId = new Guid("a0000001-0000-0000-0000-000000000003")
+                            Role = "Member"
                         },
                         new
                         {
@@ -972,8 +964,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             FirstName = "Paul",
                             LastName = "Nakamura",
                             PasswordHash = "$2a$11$O1xLiQXLjHihe82/tilSR.G0/rF87lIT/vAziJ8qU5KEpUftJKFoW",
-                            Role = "Member",
-                            TeamId = new Guid("a0000001-0000-0000-0000-000000000003")
+                            Role = "Member"
                         },
                         new
                         {
@@ -983,8 +974,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             FirstName = "Rosa",
                             LastName = "Andersen",
                             PasswordHash = "$2a$11$O1xLiQXLjHihe82/tilSR.G0/rF87lIT/vAziJ8qU5KEpUftJKFoW",
-                            Role = "Member",
-                            TeamId = new Guid("a0000001-0000-0000-0000-000000000004")
+                            Role = "Member"
                         },
                         new
                         {
@@ -994,8 +984,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             FirstName = "Brian",
                             LastName = "Kowalski",
                             PasswordHash = "$2a$11$O1xLiQXLjHihe82/tilSR.G0/rF87lIT/vAziJ8qU5KEpUftJKFoW",
-                            Role = "Member",
-                            TeamId = new Guid("a0000001-0000-0000-0000-000000000004")
+                            Role = "Member"
                         },
                         new
                         {
@@ -1005,8 +994,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             FirstName = "Felix",
                             LastName = "Romero",
                             PasswordHash = "$2a$11$O1xLiQXLjHihe82/tilSR.G0/rF87lIT/vAziJ8qU5KEpUftJKFoW",
-                            Role = "Member",
-                            TeamId = new Guid("a0000001-0000-0000-0000-000000000001")
+                            Role = "Member"
                         },
                         new
                         {
@@ -1016,8 +1004,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             FirstName = "Elena",
                             LastName = "Okonkwo",
                             PasswordHash = "$2a$11$O1xLiQXLjHihe82/tilSR.G0/rF87lIT/vAziJ8qU5KEpUftJKFoW",
-                            Role = "Member",
-                            TeamId = new Guid("a0000001-0000-0000-0000-000000000001")
+                            Role = "Member"
                         },
                         new
                         {
@@ -1027,8 +1014,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             FirstName = "Kira",
                             LastName = "Bellamy",
                             PasswordHash = "$2a$11$O1xLiQXLjHihe82/tilSR.G0/rF87lIT/vAziJ8qU5KEpUftJKFoW",
-                            Role = "Member",
-                            TeamId = new Guid("a0000001-0000-0000-0000-000000000001")
+                            Role = "Member"
                         },
                         new
                         {
@@ -1038,8 +1024,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             FirstName = "Iris",
                             LastName = "Castillo",
                             PasswordHash = "$2a$11$O1xLiQXLjHihe82/tilSR.G0/rF87lIT/vAziJ8qU5KEpUftJKFoW",
-                            Role = "Member",
-                            TeamId = new Guid("a0000001-0000-0000-0000-000000000001")
+                            Role = "Member"
                         },
                         new
                         {
@@ -1143,6 +1128,73 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("TaskTrackingSystem.Domain.Entities.UserTeam", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TeamId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("UserId", "TeamId");
+
+                    b.HasIndex("TeamId");
+
+                    b.ToTable("UserTeams");
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = new Guid("b0000001-0000-0000-0000-000000000003"),
+                            TeamId = new Guid("a0000001-0000-0000-0000-000000000002")
+                        },
+                        new
+                        {
+                            UserId = new Guid("b0000001-0000-0000-0000-000000000005"),
+                            TeamId = new Guid("a0000001-0000-0000-0000-000000000002")
+                        },
+                        new
+                        {
+                            UserId = new Guid("b0000001-0000-0000-0000-000000000006"),
+                            TeamId = new Guid("a0000001-0000-0000-0000-000000000003")
+                        },
+                        new
+                        {
+                            UserId = new Guid("b0000001-0000-0000-0000-000000000007"),
+                            TeamId = new Guid("a0000001-0000-0000-0000-000000000003")
+                        },
+                        new
+                        {
+                            UserId = new Guid("b0000001-0000-0000-0000-000000000008"),
+                            TeamId = new Guid("a0000001-0000-0000-0000-000000000004")
+                        },
+                        new
+                        {
+                            UserId = new Guid("b0000001-0000-0000-0000-000000000009"),
+                            TeamId = new Guid("a0000001-0000-0000-0000-000000000004")
+                        },
+                        new
+                        {
+                            UserId = new Guid("b0000001-0000-0000-0000-000000000010"),
+                            TeamId = new Guid("a0000001-0000-0000-0000-000000000001")
+                        },
+                        new
+                        {
+                            UserId = new Guid("b0000001-0000-0000-0000-000000000011"),
+                            TeamId = new Guid("a0000001-0000-0000-0000-000000000001")
+                        },
+                        new
+                        {
+                            UserId = new Guid("b0000001-0000-0000-0000-000000000012"),
+                            TeamId = new Guid("a0000001-0000-0000-0000-000000000001")
+                        },
+                        new
+                        {
+                            UserId = new Guid("b0000001-0000-0000-0000-000000000013"),
+                            TeamId = new Guid("a0000001-0000-0000-0000-000000000001")
+                        });
+                });
+
             modelBuilder.Entity("TaskTrackingSystem.Domain.Entities.Sprint", b =>
                 {
                     b.HasOne("TaskTrackingSystem.Domain.Entities.Team", "Team")
@@ -1180,14 +1232,23 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                     b.Navigation("Sprint");
                 });
 
-            modelBuilder.Entity("TaskTrackingSystem.Domain.Entities.User", b =>
+            modelBuilder.Entity("TaskTrackingSystem.Domain.Entities.UserTeam", b =>
                 {
                     b.HasOne("TaskTrackingSystem.Domain.Entities.Team", "Team")
-                        .WithMany("Members")
+                        .WithMany("Memberships")
                         .HasForeignKey("TeamId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TaskTrackingSystem.Domain.Entities.User", "User")
+                        .WithMany("TeamMemberships")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Team");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("TaskTrackingSystem.Domain.Entities.Sprint", b =>
@@ -1197,7 +1258,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TaskTrackingSystem.Domain.Entities.Team", b =>
                 {
-                    b.Navigation("Members");
+                    b.Navigation("Memberships");
 
                     b.Navigation("Sprints");
                 });
@@ -1207,6 +1268,8 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                     b.Navigation("AssignedTasks");
 
                     b.Navigation("CreatedTasks");
+
+                    b.Navigation("TeamMemberships");
                 });
 #pragma warning restore 612, 618
         }

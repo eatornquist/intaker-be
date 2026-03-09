@@ -27,6 +27,16 @@ public class SprintRepository : Repository<Sprint>, ISprintRepository
             .ToListAsync(cancellationToken);
     }
 
+    public async Task<IReadOnlyList<Sprint>> GetByTeamIdsAsync(IReadOnlyList<Guid> teamIds, CancellationToken cancellationToken = default)
+    {
+        return await DbSet
+            .Include(s => s.Tasks)
+            .Include(s => s.Team)
+            .Where(s => teamIds.Contains(s.TeamId))
+            .OrderBy(s => s.StartDate)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<Sprint?> GetWithTasksAsync(Guid sprintId, CancellationToken cancellationToken = default)
     {
         return await DbSet

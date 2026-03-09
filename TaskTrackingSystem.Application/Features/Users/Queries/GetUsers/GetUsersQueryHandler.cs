@@ -24,7 +24,7 @@ public class GetUsersQueryHandler : IRequestHandler<GetUsersQuery, IReadOnlyList
                 u.FirstName,
                 u.LastName,
                 u.Role.ToString(),
-                u.TeamId,
+                u.TeamMemberships.Select(m => m.TeamId).ToList().AsReadOnly(),
                 u.CreatedAtUtc))
             .ToList()
             .AsReadOnly();

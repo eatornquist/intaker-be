@@ -6,5 +6,5 @@ public record UserDto(
     string FirstName,
     string LastName,
     string Role,
-    Guid? TeamId,
+    IReadOnlyList<Guid> TeamIds,
     DateTime CreatedAtUtc);

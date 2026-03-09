@@ -44,8 +44,24 @@ public class CreateSprintCommandHandler : IRequestHandler<CreateSprintCommand, S
         }
         else
         {
-            teamId = await _currentUserService.GetTeamIdAsync(cancellationToken)
-                ?? throw new InvalidOperationException("User does not belong to a team.");
+            var teamIds = await _currentUserService.GetTeamIdsAsync(cancellationToken);
+            if (teamIds.Count == 0)
+                throw new InvalidOperationException("User does not belong to any team.");
+
+            if (request.TeamId.HasValue)
+            {
+                if (!teamIds.Contains(request.TeamId.Value))
+                    throw new UnauthorizedAccessException("User does not have access to the specified team.");
+                teamId = request.TeamId.Value;
+            }
+            else if (teamIds.Count == 1)
+            {
+                teamId = teamIds[0];
+            }
+            else
+            {
+                throw new InvalidOperationException("User belongs to multiple teams. Please specify a TeamId.");
+            }
         }
 
         var sprint = new Sprint

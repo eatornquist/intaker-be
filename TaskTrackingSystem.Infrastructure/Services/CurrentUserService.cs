@@ -9,12 +9,12 @@ namespace TaskTrackingSystem.Infrastructure.Services;
 public class CurrentUserService : ICurrentUserService
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
-    private readonly IUserRepository _userRepository;
+    private readonly IUserTeamRepository _userTeamRepository;
 
-    public CurrentUserService(IHttpContextAccessor httpContextAccessor, IUserRepository userRepository)
+    public CurrentUserService(IHttpContextAccessor httpContextAccessor, IUserTeamRepository userTeamRepository)
     {
         _httpContextAccessor = httpContextAccessor;
-        _userRepository = userRepository;
+        _userTeamRepository = userTeamRepository;
     }
 
     public Guid UserId
@@ -36,12 +36,11 @@ public class CurrentUserService : ICurrentUserService
         }
     }
 
-    public async Task<Guid?> GetTeamIdAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<Guid>> GetTeamIdsAsync(CancellationToken cancellationToken = default)
     {
         if (UserId == Guid.Empty)
-            return null;
+            return Array.Empty<Guid>();
 
-        var user = await _userRepository.GetByIdAsync(UserId, cancellationToken);
-        return user?.TeamId;
+        return await _userTeamRepository.GetTeamIdsForUserAsync(UserId, cancellationToken);
     }
 }

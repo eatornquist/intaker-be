@@ -28,6 +28,7 @@ public static class DependencyInjection
         // Repositories
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<ITeamRepository, TeamRepository>();
+        services.AddScoped<IUserTeamRepository, UserTeamRepository>();
         services.AddScoped<ISprintRepository, SprintRepository>();
         services.AddScoped<ISprintTaskRepository, SprintTaskRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();

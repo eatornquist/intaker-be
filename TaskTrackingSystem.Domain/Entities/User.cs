@@ -11,9 +11,7 @@ public class User : BaseEntity
     public string LastName { get; set; } = string.Empty;
     public TeamRole Role { get; set; } = TeamRole.Member;
 
-    public Guid? TeamId { get; set; }
-    public Team? Team { get; set; }
-
+    public ICollection<UserTeam> TeamMemberships { get; set; } = new List<UserTeam>();
     public ICollection<SprintTask> AssignedTasks { get; set; } = new List<SprintTask>();
     public ICollection<SprintTask> CreatedTasks { get; set; } = new List<SprintTask>();
 }

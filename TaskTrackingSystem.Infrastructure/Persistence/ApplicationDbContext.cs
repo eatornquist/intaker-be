@@ -9,6 +9,7 @@ public class ApplicationDbContext : DbContext
 
     public DbSet<User> Users => Set<User>();
     public DbSet<Team> Teams => Set<Team>();
+    public DbSet<UserTeam> UserTeams => Set<UserTeam>();
     public DbSet<Sprint> Sprints => Set<Sprint>();
     public DbSet<SprintTask> SprintTasks => Set<SprintTask>();
 

@@ -11,7 +11,8 @@ public class TeamRepository : Repository<Team>, ITeamRepository
     public async Task<Team?> GetWithMembersAsync(Guid teamId, CancellationToken cancellationToken = default)
     {
         return await DbSet
-            .Include(t => t.Members)
+            .Include(t => t.Memberships)
+                .ThenInclude(m => m.User)
             .FirstOrDefaultAsync(t => t.Id == teamId, cancellationToken);
     }
 }

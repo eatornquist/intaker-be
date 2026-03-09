@@ -67,6 +67,7 @@ public static class DataSeeder
     {
         SeedTeams(modelBuilder);
         SeedUsers(modelBuilder);
+        SeedUserTeams(modelBuilder);
         SeedSprints(modelBuilder);
         SeedSprintTasks(modelBuilder);
     }
@@ -84,33 +85,53 @@ public static class DataSeeder
     private static void SeedUsers(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<User>().HasData(
-            // Admins (no team)
-            new User { Id = UserAdmin, Email = "admin@example.com", PasswordHash = PasswordHash, FirstName = "Admin", LastName = "U", Role = TeamRole.Admin, TeamId = null, CreatedAtUtc = SeedDate },
+            // Admins
+            new User { Id = UserAdmin, Email = "admin@example.com", PasswordHash = PasswordHash, FirstName = "Admin", LastName = "U", Role = TeamRole.Admin, CreatedAtUtc = SeedDate },
             // Members — Main team
-            new User { Id = UserOliviaReyes, Email = "olivia.reyes@mailhub.net", PasswordHash = PasswordHash, FirstName = "Olivia", LastName = "Reyes", Role = TeamRole.Member, TeamId = TeamMain, CreatedAtUtc = SeedDate },
-            new User { Id = UserJakeMorrison, Email = "jake.morrison@codehaus.dev", PasswordHash = PasswordHash, FirstName = "Jake", LastName = "Morrison", Role = TeamRole.Member, TeamId = TeamMain, CreatedAtUtc = SeedDate },
+            new User { Id = UserOliviaReyes, Email = "olivia.reyes@mailhub.net", PasswordHash = PasswordHash, FirstName = "Olivia", LastName = "Reyes", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserJakeMorrison, Email = "jake.morrison@codehaus.dev", PasswordHash = PasswordHash, FirstName = "Jake", LastName = "Morrison", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
             // Members — Platform Engineering
-            new User { Id = UserGraceLindqvist, Email = "grace.lindqvist@nordic.dev", PasswordHash = PasswordHash, FirstName = "Grace", LastName = "Lindqvist", Role = TeamRole.Member, TeamId = TeamPlatformEng, CreatedAtUtc = SeedDate },
-            new User { Id = UserPaulNakamura, Email = "paul.nakamura@devmail.jp", PasswordHash = PasswordHash, FirstName = "Paul", LastName = "Nakamura", Role = TeamRole.Member, TeamId = TeamPlatformEng, CreatedAtUtc = SeedDate },
+            new User { Id = UserGraceLindqvist, Email = "grace.lindqvist@nordic.dev", PasswordHash = PasswordHash, FirstName = "Grace", LastName = "Lindqvist", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserPaulNakamura, Email = "paul.nakamura@devmail.jp", PasswordHash = PasswordHash, FirstName = "Paul", LastName = "Nakamura", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
             // Members — Frontend Guild
-            new User { Id = UserRosaAndersen, Email = "rosa.andersen@scandev.net", PasswordHash = PasswordHash, FirstName = "Rosa", LastName = "Andersen", Role = TeamRole.Member, TeamId = TeamFrontendGuild, CreatedAtUtc = SeedDate },
-            new User { Id = UserBrianKowalski, Email = "brian.kowalski@techcorp.net", PasswordHash = PasswordHash, FirstName = "Brian", LastName = "Kowalski", Role = TeamRole.Member, TeamId = TeamFrontendGuild, CreatedAtUtc = SeedDate },
+            new User { Id = UserRosaAndersen, Email = "rosa.andersen@scandev.net", PasswordHash = PasswordHash, FirstName = "Rosa", LastName = "Andersen", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserBrianKowalski, Email = "brian.kowalski@techcorp.net", PasswordHash = PasswordHash, FirstName = "Brian", LastName = "Kowalski", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
             // Members — Data & Analytics
-            new User { Id = UserFelixRomero, Email = "felix.romero@webdev.co", PasswordHash = PasswordHash, FirstName = "Felix", LastName = "Romero", Role = TeamRole.Member, TeamId = TeamDataAnalytics, CreatedAtUtc = SeedDate },
-            new User { Id = UserElenaOkonkwo, Email = "elena.okonkwo@fastmail.io", PasswordHash = PasswordHash, FirstName = "Elena", LastName = "Okonkwo", Role = TeamRole.Member, TeamId = TeamDataAnalytics, CreatedAtUtc = SeedDate },
-            new User { Id = UserKiraBellamy, Email = "kira.bellamy@devzone.io", PasswordHash = PasswordHash, FirstName = "Kira", LastName = "Bellamy", Role = TeamRole.Member, TeamId = TeamDataAnalytics, CreatedAtUtc = SeedDate },
-            new User { Id = UserIrisCastillo, Email = "iris.castillo@latintech.net", PasswordHash = PasswordHash, FirstName = "Iris", LastName = "Castillo", Role = TeamRole.Member, TeamId = TeamDataAnalytics, CreatedAtUtc = SeedDate },
+            new User { Id = UserFelixRomero, Email = "felix.romero@webdev.co", PasswordHash = PasswordHash, FirstName = "Felix", LastName = "Romero", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserElenaOkonkwo, Email = "elena.okonkwo@fastmail.io", PasswordHash = PasswordHash, FirstName = "Elena", LastName = "Okonkwo", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserKiraBellamy, Email = "kira.bellamy@devzone.io", PasswordHash = PasswordHash, FirstName = "Kira", LastName = "Bellamy", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserIrisCastillo, Email = "iris.castillo@latintech.net", PasswordHash = PasswordHash, FirstName = "Iris", LastName = "Castillo", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
             // Members — No team
-            new User { Id = UserClaraNguyen, Email = "clara.nguyen@outlook.dev", PasswordHash = PasswordHash, FirstName = "Clara", LastName = "Nguyen", Role = TeamRole.Member, TeamId = null, CreatedAtUtc = SeedDate },
-            new User { Id = UserDerekPatel, Email = "derek.patel@mailbox.org", PasswordHash = PasswordHash, FirstName = "Derek", LastName = "Patel", Role = TeamRole.Member, TeamId = null, CreatedAtUtc = SeedDate },
-            new User { Id = UserSamKofi, Email = "sam.kofi@ghanatech.io", PasswordHash = PasswordHash, FirstName = "Sam", LastName = "Kofi", Role = TeamRole.Member, TeamId = null, CreatedAtUtc = SeedDate },
-            new User { Id = UserHenryYamamoto, Email = "henry.yamamoto@jptech.io", PasswordHash = PasswordHash, FirstName = "Henry", LastName = "Yamamoto", Role = TeamRole.Member, TeamId = null, CreatedAtUtc = SeedDate },
-            new User { Id = UserAliceHartman, Email = "alice.hartman@devmail.io", PasswordHash = PasswordHash, FirstName = "Alice", LastName = "Hartman", Role = TeamRole.Member, TeamId = null, CreatedAtUtc = SeedDate },
-            new User { Id = UserNolanBergstrom, Email = "nolan.bergstrom@nordic.io", PasswordHash = PasswordHash, FirstName = "Nolan", LastName = "Bergstrom", Role = TeamRole.Member, TeamId = null, CreatedAtUtc = SeedDate },
-            new User { Id = UserTaraVoss, Email = "tara.voss@eurohub.dev", PasswordHash = PasswordHash, FirstName = "Tara", LastName = "Voss", Role = TeamRole.Member, TeamId = null, CreatedAtUtc = SeedDate },
-            new User { Id = UserQuinnFitzgerald, Email = "quinn.fitzgerald@irishtech.io", PasswordHash = PasswordHash, FirstName = "Quinn", LastName = "Fitzgerald", Role = TeamRole.Member, TeamId = null, CreatedAtUtc = SeedDate },
-            new User { Id = UserMayaThornton, Email = "maya.thornton@cloudmail.dev", PasswordHash = PasswordHash, FirstName = "Maya", LastName = "Thornton", Role = TeamRole.Member, TeamId = null, CreatedAtUtc = SeedDate },
-            new User { Id = UserLiamOsei, Email = "liam.osei@afritech.co", PasswordHash = PasswordHash, FirstName = "Liam", LastName = "Osei", Role = TeamRole.Member, TeamId = null, CreatedAtUtc = SeedDate }
+            new User { Id = UserClaraNguyen, Email = "clara.nguyen@outlook.dev", PasswordHash = PasswordHash, FirstName = "Clara", LastName = "Nguyen", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserDerekPatel, Email = "derek.patel@mailbox.org", PasswordHash = PasswordHash, FirstName = "Derek", LastName = "Patel", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserSamKofi, Email = "sam.kofi@ghanatech.io", PasswordHash = PasswordHash, FirstName = "Sam", LastName = "Kofi", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserHenryYamamoto, Email = "henry.yamamoto@jptech.io", PasswordHash = PasswordHash, FirstName = "Henry", LastName = "Yamamoto", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserAliceHartman, Email = "alice.hartman@devmail.io", PasswordHash = PasswordHash, FirstName = "Alice", LastName = "Hartman", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserNolanBergstrom, Email = "nolan.bergstrom@nordic.io", PasswordHash = PasswordHash, FirstName = "Nolan", LastName = "Bergstrom", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserTaraVoss, Email = "tara.voss@eurohub.dev", PasswordHash = PasswordHash, FirstName = "Tara", LastName = "Voss", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserQuinnFitzgerald, Email = "quinn.fitzgerald@irishtech.io", PasswordHash = PasswordHash, FirstName = "Quinn", LastName = "Fitzgerald", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserMayaThornton, Email = "maya.thornton@cloudmail.dev", PasswordHash = PasswordHash, FirstName = "Maya", LastName = "Thornton", Role = TeamRole.Member, CreatedAtUtc = SeedDate },
+            new User { Id = UserLiamOsei, Email = "liam.osei@afritech.co", PasswordHash = PasswordHash, FirstName = "Liam", LastName = "Osei", Role = TeamRole.Member, CreatedAtUtc = SeedDate }
+        );
+    }
+
+    private static void SeedUserTeams(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<UserTeam>().HasData(
+            // Main team
+            new UserTeam { UserId = UserOliviaReyes, TeamId = TeamMain },
+            new UserTeam { UserId = UserJakeMorrison, TeamId = TeamMain },
+            // Platform Engineering
+            new UserTeam { UserId = UserGraceLindqvist, TeamId = TeamPlatformEng },
+            new UserTeam { UserId = UserPaulNakamura, TeamId = TeamPlatformEng },
+            // Frontend Guild
+            new UserTeam { UserId = UserRosaAndersen, TeamId = TeamFrontendGuild },
+            new UserTeam { UserId = UserBrianKowalski, TeamId = TeamFrontendGuild },
+            // Data & Analytics
+            new UserTeam { UserId = UserFelixRomero, TeamId = TeamDataAnalytics },
+            new UserTeam { UserId = UserElenaOkonkwo, TeamId = TeamDataAnalytics },
+            new UserTeam { UserId = UserKiraBellamy, TeamId = TeamDataAnalytics },
+            new UserTeam { UserId = UserIrisCastillo, TeamId = TeamDataAnalytics }
         );
     }
 

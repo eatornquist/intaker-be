@@ -30,18 +30,19 @@ public class GetTeamsQueryHandler : IRequestHandler<GetTeamsQuery, IReadOnlyList
                 .AsReadOnly();
         }
 
-        // Member sees only the team they belong to
-        var teamId = await _currentUserService.GetTeamIdAsync(cancellationToken);
-        if (!teamId.HasValue)
+        // Member sees only teams they belong to
+        var teamIds = await _currentUserService.GetTeamIdsAsync(cancellationToken);
+        if (teamIds.Count == 0)
             return new List<TeamDto>().AsReadOnly();
 
-        var team = await _teamRepository.GetByIdAsync(teamId.Value, cancellationToken);
-        if (team is null)
-            return new List<TeamDto>().AsReadOnly();
-
-        return new List<TeamDto>
+        var teams = new List<TeamDto>();
+        foreach (var teamId in teamIds)
         {
-            new(team.Id, team.Name, team.Description, team.CreatedAtUtc)
-        }.AsReadOnly();
+            var team = await _teamRepository.GetByIdAsync(teamId, cancellationToken);
+            if (team is not null)
+                teams.Add(new(team.Id, team.Name, team.Description, team.CreatedAtUtc));
+        }
+
+        return teams.AsReadOnly();
     }
 }

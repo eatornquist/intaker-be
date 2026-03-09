@@ -28,8 +28,8 @@ public class GetTeamMembersQueryHandler : IRequestHandler<GetTeamMembersQuery, I
         var team = await _teamRepository.GetWithMembersAsync(request.TeamId, cancellationToken)
             ?? throw new NotFoundException(nameof(Domain.Entities.Team), request.TeamId);
 
-        var members = team.Members
-            .Select(m => new TeamMemberDto(m.Id, m.Email, m.FirstName, m.LastName, m.Role.ToString()))
+        var members = team.Memberships
+            .Select(m => new TeamMemberDto(m.User.Id, m.User.Email, m.User.FirstName, m.User.LastName, m.User.Role.ToString()))
             .ToList();
 
         await _cacheService.SetAsync(cacheKey, members, TimeSpan.FromMinutes(15), cancellationToken);
