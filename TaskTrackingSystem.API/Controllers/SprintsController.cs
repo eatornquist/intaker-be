@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TaskTrackingSystem.API.Middleware;
 using TaskTrackingSystem.Application.Features.Sprints.Commands.CreateSprint;
+using TaskTrackingSystem.Application.Features.Sprints.Commands.DeleteSprint;
 using TaskTrackingSystem.Application.Features.Sprints.Commands.UpdateSprint;
 using TaskTrackingSystem.Application.Features.Sprints.DTOs;
 using TaskTrackingSystem.Application.Features.Sprints.Queries.GetSprintBoard;
@@ -113,6 +114,27 @@ public class SprintsController : ControllerBase
         var command = new UpdateSprintCommand(id, request.Name, request.Goals, request.StartDate, request.EndDate);
         var result = await _sender.Send(command, cancellationToken);
         return Ok(result);
+    }
+
+    /// <summary>
+    /// Delete a sprint.
+    /// </summary>
+    /// <remarks>
+    /// Permanently removes a sprint. This action cannot be undone.
+    /// </remarks>
+    /// <param name="id">The unique identifier of the sprint to delete.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <response code="204">Sprint deleted successfully.</response>
+    /// <response code="401">User is not authenticated.</response>
+    /// <response code="404">Sprint not found.</response>
+    [HttpDelete("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
+    {
+        await _sender.Send(new DeleteSprintCommand(id), cancellationToken);
+        return NoContent();
     }
 
     /// <summary>
