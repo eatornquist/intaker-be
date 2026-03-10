@@ -21,18 +21,6 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                 name: "IX_Users_TeamId",
                 table: "Users");
 
-            // Migrate existing team assignments into the new join table BEFORE dropping the column.
-            migrationBuilder.Sql(@"
-                INSERT INTO UserTeams (UserId, TeamId)
-                SELECT Id, TeamId
-                FROM Users
-                WHERE TeamId IS NOT NULL;
-            ");
-
-            migrationBuilder.DropColumn(
-                name: "TeamId",
-                table: "Users");
-
             migrationBuilder.CreateTable(
                 name: "UserTeams",
                 columns: table => new
@@ -56,6 +44,10 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
+
+            migrationBuilder.DropColumn(
+                name: "TeamId",
+                table: "Users");
 
             migrationBuilder.InsertData(
                 table: "UserTeams",

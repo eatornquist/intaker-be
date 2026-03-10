@@ -34,6 +34,11 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Goals")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -63,6 +68,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             Id = new Guid("c0000001-0000-0000-0000-000000000001"),
                             CreatedAtUtc = new DateTime(2026, 2, 17, 21, 52, 0, 0, DateTimeKind.Utc),
                             EndDate = new DateTime(2026, 3, 16, 15, 39, 44, 0, DateTimeKind.Utc),
+                            Goals = "",
                             Name = "Sprint 1",
                             StartDate = new DateTime(2026, 2, 16, 15, 39, 44, 0, DateTimeKind.Utc),
                             TeamId = new Guid("a0000001-0000-0000-0000-000000000002")
@@ -72,6 +78,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             Id = new Guid("c0000001-0000-0000-0000-000000000002"),
                             CreatedAtUtc = new DateTime(2026, 2, 17, 21, 52, 0, 0, DateTimeKind.Utc),
                             EndDate = new DateTime(2026, 3, 3, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Goals = "",
                             Name = "Sprint 2",
                             StartDate = new DateTime(2026, 2, 17, 0, 0, 0, 0, DateTimeKind.Utc),
                             TeamId = new Guid("a0000001-0000-0000-0000-000000000002")
@@ -81,6 +88,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             Id = new Guid("c0000001-0000-0000-0000-000000000003"),
                             CreatedAtUtc = new DateTime(2026, 2, 17, 21, 52, 0, 0, DateTimeKind.Utc),
                             EndDate = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Goals = "",
                             Name = "Sprint Nova 1",
                             StartDate = new DateTime(2026, 2, 17, 0, 0, 0, 0, DateTimeKind.Utc),
                             TeamId = new Guid("a0000001-0000-0000-0000-000000000001")
@@ -90,6 +98,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             Id = new Guid("c0000001-0000-0000-0000-000000000004"),
                             CreatedAtUtc = new DateTime(2026, 2, 17, 21, 52, 0, 0, DateTimeKind.Utc),
                             EndDate = new DateTime(2026, 4, 3, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Goals = "",
                             Name = "Sprint Nova 2",
                             StartDate = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             TeamId = new Guid("a0000001-0000-0000-0000-000000000001")
@@ -99,6 +108,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             Id = new Guid("c0000001-0000-0000-0000-000000000005"),
                             CreatedAtUtc = new DateTime(2026, 2, 17, 21, 52, 0, 0, DateTimeKind.Utc),
                             EndDate = new DateTime(2026, 4, 28, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Goals = "",
                             Name = "Sprint Nova 3",
                             StartDate = new DateTime(2026, 4, 3, 0, 0, 0, 0, DateTimeKind.Utc),
                             TeamId = new Guid("a0000001-0000-0000-0000-000000000001")
@@ -108,6 +118,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             Id = new Guid("c0000001-0000-0000-0000-000000000006"),
                             CreatedAtUtc = new DateTime(2026, 2, 17, 21, 52, 0, 0, DateTimeKind.Utc),
                             EndDate = new DateTime(2026, 5, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Goals = "",
                             Name = "Sprint Nova 4",
                             StartDate = new DateTime(2026, 4, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             TeamId = new Guid("a0000001-0000-0000-0000-000000000001")
@@ -117,6 +128,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             Id = new Guid("c0000001-0000-0000-0000-000000000007"),
                             CreatedAtUtc = new DateTime(2026, 2, 17, 21, 52, 0, 0, DateTimeKind.Utc),
                             EndDate = new DateTime(2026, 3, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Goals = "",
                             Name = "Sprint Titan 1",
                             StartDate = new DateTime(2026, 2, 17, 0, 0, 0, 0, DateTimeKind.Utc),
                             TeamId = new Guid("a0000001-0000-0000-0000-000000000003")
@@ -126,6 +138,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             Id = new Guid("c0000001-0000-0000-0000-000000000008"),
                             CreatedAtUtc = new DateTime(2026, 2, 17, 21, 52, 0, 0, DateTimeKind.Utc),
                             EndDate = new DateTime(2026, 4, 14, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Goals = "",
                             Name = "Sprint Titan 2",
                             StartDate = new DateTime(2026, 3, 17, 0, 0, 0, 0, DateTimeKind.Utc),
                             TeamId = new Guid("a0000001-0000-0000-0000-000000000003")
@@ -135,6 +148,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             Id = new Guid("c0000001-0000-0000-0000-000000000009"),
                             CreatedAtUtc = new DateTime(2026, 2, 17, 21, 52, 0, 0, DateTimeKind.Utc),
                             EndDate = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Goals = "",
                             Name = "Sprint Falcon 1",
                             StartDate = new DateTime(2026, 2, 17, 0, 0, 0, 0, DateTimeKind.Utc),
                             TeamId = new Guid("a0000001-0000-0000-0000-000000000004")
@@ -144,6 +158,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             Id = new Guid("c0000001-0000-0000-0000-000000000010"),
                             CreatedAtUtc = new DateTime(2026, 2, 17, 21, 52, 0, 0, DateTimeKind.Utc),
                             EndDate = new DateTime(2026, 4, 7, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Goals = "",
                             Name = "Sprint Falcon 2",
                             StartDate = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             TeamId = new Guid("a0000001-0000-0000-0000-000000000004")
@@ -153,6 +168,7 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                             Id = new Guid("c0000001-0000-0000-0000-000000000011"),
                             CreatedAtUtc = new DateTime(2026, 2, 17, 21, 52, 0, 0, DateTimeKind.Utc),
                             EndDate = new DateTime(2026, 5, 5, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Goals = "",
                             Name = "Sprint Falcon 3",
                             StartDate = new DateTime(2026, 4, 7, 0, 0, 0, 0, DateTimeKind.Utc),
                             TeamId = new Guid("a0000001-0000-0000-0000-000000000004")

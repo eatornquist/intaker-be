@@ -12,6 +12,10 @@ public class UpdateSprintCommandValidator : AbstractValidator<UpdateSprintComman
             .NotEmpty()
             .MaximumLength(200);
 
+        RuleFor(x => x.Goals)
+            .NotEmpty()
+            .MaximumLength(500);
+
         RuleFor(x => x.StartDate)
             .NotEmpty();
 

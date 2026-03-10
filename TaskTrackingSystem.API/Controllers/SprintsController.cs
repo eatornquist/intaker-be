@@ -110,7 +110,7 @@ public class SprintsController : ControllerBase
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Update(Guid id, UpdateSprintRequest request, CancellationToken cancellationToken)
     {
-        var command = new UpdateSprintCommand(id, request.Name, request.StartDate, request.EndDate);
+        var command = new UpdateSprintCommand(id, request.Name, request.Goals, request.StartDate, request.EndDate);
         var result = await _sender.Send(command, cancellationToken);
         return Ok(result);
     }
@@ -176,6 +176,7 @@ public class SprintsController : ControllerBase
 /// Request body for updating a sprint.
 /// </summary>
 /// <param name="Name">The updated sprint name.</param>
+/// <param name="Goals">The updated sprint goals.</param>
 /// <param name="StartDate">The updated start date (UTC).</param>
 /// <param name="EndDate">The updated end date (UTC). Must be after the start date.</param>
-public record UpdateSprintRequest(string Name, DateTime StartDate, DateTime EndDate);
+public record UpdateSprintRequest(string Name, string Goals, DateTime StartDate, DateTime EndDate);

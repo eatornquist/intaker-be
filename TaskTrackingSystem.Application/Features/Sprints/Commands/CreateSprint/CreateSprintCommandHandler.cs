@@ -68,6 +68,7 @@ public class CreateSprintCommandHandler : IRequestHandler<CreateSprintCommand, S
         {
             Id = Guid.NewGuid(),
             Name = request.Name,
+            Goals = request.Goals,
             StartDate = request.StartDate,
             EndDate = request.EndDate,
             TeamId = teamId
@@ -78,6 +79,6 @@ public class CreateSprintCommandHandler : IRequestHandler<CreateSprintCommand, S
 
         await _cacheService.RemoveAsync(CacheKeys.SprintsByTeam(teamId), cancellationToken);
 
-        return new SprintDto(sprint.Id, sprint.Name, sprint.StartDate, sprint.EndDate, sprint.TeamId, sprint.CreatedAtUtc);
+        return new SprintDto(sprint.Id, sprint.Name, sprint.Goals, sprint.StartDate, sprint.EndDate, sprint.TeamId, sprint.CreatedAtUtc);
     }
 }

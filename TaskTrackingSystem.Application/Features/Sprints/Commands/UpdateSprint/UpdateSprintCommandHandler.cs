@@ -29,6 +29,7 @@ public class UpdateSprintCommandHandler : IRequestHandler<UpdateSprintCommand, S
             ?? throw new NotFoundException(nameof(Domain.Entities.Sprint), request.Id);
 
         sprint.Name = request.Name;
+        sprint.Goals = request.Goals;
         sprint.StartDate = request.StartDate;
         sprint.EndDate = request.EndDate;
 
@@ -37,6 +38,6 @@ public class UpdateSprintCommandHandler : IRequestHandler<UpdateSprintCommand, S
 
         await _cacheService.RemoveAsync(CacheKeys.SprintsByTeam(sprint.TeamId), cancellationToken);
 
-        return new SprintDto(sprint.Id, sprint.Name, sprint.StartDate, sprint.EndDate, sprint.TeamId, sprint.CreatedAtUtc);
+        return new SprintDto(sprint.Id, sprint.Name, sprint.Goals, sprint.StartDate, sprint.EndDate, sprint.TeamId, sprint.CreatedAtUtc);
     }
 }

@@ -14,6 +14,10 @@ public class SprintConfiguration : IEntityTypeConfiguration<Sprint>
             .IsRequired()
             .HasMaxLength(200);
 
+        builder.Property(s => s.Goals)
+            .IsRequired()
+            .HasMaxLength(1000);
+
         builder.Property(s => s.StartDate)
             .IsRequired();
 

@@ -10,6 +10,10 @@ public class CreateSprintCommandValidator : AbstractValidator<CreateSprintComman
             .NotEmpty()
             .MaximumLength(200);
 
+         RuleFor(x => x.Goals)
+            .NotEmpty()
+            .MaximumLength(500);
+
         RuleFor(x => x.StartDate)
             .NotEmpty();
 

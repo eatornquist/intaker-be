@@ -43,6 +43,7 @@ public class GetSprintsQueryHandler : IRequestHandler<GetSprintsQuery, IReadOnly
                 .Select(s => new SprintListDto(
                     s.Id,
                     s.Name,
+                    s.Goals,
                     s.StartDate,
                     s.EndDate,
                     IsActive: s.StartDate <= now && s.EndDate >= now,
@@ -60,6 +61,7 @@ public class GetSprintsQueryHandler : IRequestHandler<GetSprintsQuery, IReadOnly
             .Select(s => new SprintListDto(
                 s.Id,
                 s.Name,
+                s.Goals,
                 s.StartDate,
                 s.EndDate,
                 IsActive: s.StartDate <= nowUtc && s.EndDate >= nowUtc,
