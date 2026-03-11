@@ -44,4 +44,34 @@ public class SprintRepository : Repository<Sprint>, ISprintRepository
                 .ThenInclude(t => t.Assignee)
             .FirstOrDefaultAsync(s => s.Id == sprintId, cancellationToken);
     }
+
+    public async Task<IReadOnlyList<Sprint>> GetLatestSprintsForTeamsNeedingAutoCreationAsync(CancellationToken cancellationToken = default)
+    {
+        var now = DateTime.UtcNow;
+
+        // Exclude teams that already have an active or future sprint.
+        var teamIdsWithOngoingOrFutureSprint = await DbSet
+            .Where(s => s.EndDate >= now)
+            .Select(s => s.TeamId)
+            .Distinct()
+            .ToListAsync(cancellationToken);
+
+        // For eligible teams, load all their sprints and pick the latest one per team in memory.
+        var sprintsForEligibleTeams = await DbSet
+            .Include(s => s.Team)
+            .Where(s => !teamIdsWithOngoingOrFutureSprint.Contains(s.TeamId))
+            .OrderByDescending(s => s.EndDate)
+            .ToListAsync(cancellationToken);
+
+        return sprintsForEligibleTeams
+            .GroupBy(s => s.TeamId)
+            .Select(g => g.First())
+            .ToList()
+            .AsReadOnly();
+    }
+
+    public async Task<int> CountByTeamIdAsync(Guid teamId, CancellationToken cancellationToken = default)
+    {
+        return await DbSet.CountAsync(s => s.TeamId == teamId, cancellationToken);
+    }
 }

@@ -16,9 +16,12 @@
 -- --------------------
 -- 1. Team
 -- --------------------
--- INSERT INTO [Teams] ([Id], [Name], [Description], [CreatedAtUtc], [UpdatedAtUtc])
+-- SprintPrefix: optional prefix used for auto-created sprint names (e.g. 'Sprint Titan', 'Sprint Falcon').
+-- If NULL, the background service defaults to 'Sprint'.
+--
+-- INSERT INTO [Teams] ([Id], [Name], [Description], [SprintPrefix], [CreatedAtUtc], [UpdatedAtUtc])
 -- VALUES
---     ('<GUID>', '<TeamName>', '<Description>' /* or NULL */, GETUTCDATE(), NULL);
+--     ('<GUID>', '<TeamName>', '<Description>' /* or NULL */, '<SprintPrefix>' /* or NULL */, GETUTCDATE(), NULL);
 
 -- --------------------
 -- 2. User

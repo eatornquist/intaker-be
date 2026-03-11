@@ -16,5 +16,8 @@ public class TeamConfiguration : IEntityTypeConfiguration<Team>
 
         builder.Property(t => t.Description)
             .HasMaxLength(1000);
+
+        builder.Property(t => t.SprintPrefix)
+            .HasMaxLength(50);
     }
 }

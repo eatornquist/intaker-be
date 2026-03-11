@@ -69,6 +69,10 @@ public static class DependencyInjection
         services.AddHttpContextAccessor();
         services.AddScoped<ICurrentUserService, CurrentUserService>();
 
+        // Background services
+        services.Configure<SprintAutoCreationSettings>(configuration.GetSection("SprintAutoCreation"));
+        services.AddHostedService<SprintAutoCreationService>();
+
         return services;
     }
 }
