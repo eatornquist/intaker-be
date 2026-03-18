@@ -17,7 +17,13 @@ public class Program
         // Clean Architecture DI
         builder.Services.AddApplication();
         builder.Services.AddInfrastructure(builder.Configuration);
-
+        builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAll", policy =>
+                    policy.AllowAnyOrigin()
+                          .AllowAnyMethod()
+                          .AllowAnyHeader());
+            });
         builder.Services.AddControllers();
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen(options =>
@@ -92,10 +98,7 @@ public class Program
         // Middleware pipeline
         app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-        app.UseCors(policy =>
-            policy.AllowAnyOrigin()
-                .AllowAnyMethod()
-                .AllowAnyHeader());
+        app.UseCors("AllowAll");
 
         if (app.Environment.IsDevelopment())
         {
@@ -107,7 +110,10 @@ public class Program
             });
         }
 
-        app.UseHttpsRedirection();
+        if (!app.Environment.IsDevelopment())
+        {
+            app.UseHttpsRedirection();
+        }
         app.UseAuthentication();
         app.UseAuthorization();
         app.MapControllers();
