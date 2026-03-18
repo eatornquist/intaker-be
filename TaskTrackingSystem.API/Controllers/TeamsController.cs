@@ -22,10 +22,12 @@ namespace TaskTrackingSystem.API.Controllers;
 public class TeamsController : ControllerBase
 {
     private readonly ISender _sender;
+    private readonly ILogger<TeamsController> _logger;
 
-    public TeamsController(ISender sender)
+    public TeamsController(ISender sender, ILogger<TeamsController> logger)
     {
         _sender = sender;
+        _logger = logger;
     }
 
     /// <summary>
@@ -164,6 +166,7 @@ public class TeamsController : ControllerBase
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> RemoveMember(Guid teamId, Guid userId, CancellationToken cancellationToken)
     {
+        _logger.LogInformation("Removing user {UserId} from team {TeamId}", userId, teamId);
         await _sender.Send(new RemoveTeamMemberCommand(teamId, userId), cancellationToken);
         return NoContent();
     }
