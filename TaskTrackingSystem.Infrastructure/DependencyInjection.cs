@@ -31,6 +31,7 @@ public static class DependencyInjection
         services.AddScoped<IUserTeamRepository, UserTeamRepository>();
         services.AddScoped<ISprintRepository, SprintRepository>();
         services.AddScoped<ISprintTaskRepository, SprintTaskRepository>();
+        services.AddScoped<ICommentRepository, CommentRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         // Redis

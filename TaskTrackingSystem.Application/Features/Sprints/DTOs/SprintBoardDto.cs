@@ -14,4 +14,5 @@ public record BoardTaskDto(
     string? AssigneeName,
     string? Priority,
     string? Type,
-    int? StoryPoints);
+    int? StoryPoints,
+    int CommentCount);

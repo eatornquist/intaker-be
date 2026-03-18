@@ -12,6 +12,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<UserTeam> UserTeams => Set<UserTeam>();
     public DbSet<Sprint> Sprints => Set<Sprint>();
     public DbSet<SprintTask> SprintTasks => Set<SprintTask>();
+    public DbSet<Comment> Comments => Set<Comment>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

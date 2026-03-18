@@ -14,4 +14,5 @@ public class User : BaseEntity
     public ICollection<UserTeam> TeamMemberships { get; set; } = new List<UserTeam>();
     public ICollection<SprintTask> AssignedTasks { get; set; } = new List<SprintTask>();
     public ICollection<SprintTask> CreatedTasks { get; set; } = new List<SprintTask>();
+    public ICollection<Comment> Comments { get; set; } = new List<Comment>();
 }
