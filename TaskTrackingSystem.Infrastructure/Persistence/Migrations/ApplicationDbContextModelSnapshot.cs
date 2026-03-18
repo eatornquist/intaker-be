@@ -22,6 +22,43 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("TaskTrackingSystem.Domain.Entities.Comment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AuthorId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(3000)
+                        .HasColumnType("nvarchar(3000)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("ParentCommentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TaskId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("ParentCommentId");
+
+                    b.HasIndex("TaskId");
+
+                    b.ToTable("Comments");
+                });
+
             modelBuilder.Entity("TaskTrackingSystem.Domain.Entities.Sprint", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1226,6 +1263,32 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("TaskTrackingSystem.Domain.Entities.Comment", b =>
+                {
+                    b.HasOne("TaskTrackingSystem.Domain.Entities.User", "Author")
+                        .WithMany("Comments")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("TaskTrackingSystem.Domain.Entities.Comment", "ParentComment")
+                        .WithMany("Replies")
+                        .HasForeignKey("ParentCommentId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("TaskTrackingSystem.Domain.Entities.SprintTask", "Task")
+                        .WithMany()
+                        .HasForeignKey("TaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("ParentComment");
+
+                    b.Navigation("Task");
+                });
+
             modelBuilder.Entity("TaskTrackingSystem.Domain.Entities.Sprint", b =>
                 {
                     b.HasOne("TaskTrackingSystem.Domain.Entities.Team", "Team")
@@ -1282,6 +1345,11 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("TaskTrackingSystem.Domain.Entities.Comment", b =>
+                {
+                    b.Navigation("Replies");
+                });
+
             modelBuilder.Entity("TaskTrackingSystem.Domain.Entities.Sprint", b =>
                 {
                     b.Navigation("Tasks");
@@ -1297,6 +1365,8 @@ namespace TaskTrackingSystem.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("TaskTrackingSystem.Domain.Entities.User", b =>
                 {
                     b.Navigation("AssignedTasks");
+
+                    b.Navigation("Comments");
 
                     b.Navigation("CreatedTasks");
 

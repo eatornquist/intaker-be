@@ -1,4 +1,6 @@
 using System.Reflection;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using TaskTrackingSystem.API.Middleware;
@@ -24,7 +26,11 @@ public class Program
                           .AllowAnyMethod()
                           .AllowAnyHeader());
             });
-        builder.Services.AddControllers();
+        builder.Services.AddControllers()
+            .AddJsonOptions(options =>
+            {
+                options.JsonSerializerOptions.Converters.Add(new UtcDateTimeConverter());
+            });
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen(options =>
         {
@@ -126,5 +132,25 @@ public class Program
         }
 
         app.Run();
+    }
+}
+
+/// <summary>
+/// Ensures all DateTime values are serialized as UTC ISO 8601 with a Z suffix.
+/// EF Core materializes datetime2 columns with DateTimeKind.Unspecified; this
+/// converter re-specifies them as UTC before serialization so the FE always
+/// receives e.g. "2026-03-18T19:00:00Z" instead of "2026-03-18T19:00:00".
+/// </summary>
+internal sealed class UtcDateTimeConverter : JsonConverter<DateTime>
+{
+    public override DateTime Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        var value = reader.GetDateTime();
+        return DateTime.SpecifyKind(value, DateTimeKind.Utc);
+    }
+
+    public override void Write(Utf8JsonWriter writer, DateTime value, JsonSerializerOptions options)
+    {
+        writer.WriteStringValue(DateTime.SpecifyKind(value, DateTimeKind.Utc));
     }
 }
