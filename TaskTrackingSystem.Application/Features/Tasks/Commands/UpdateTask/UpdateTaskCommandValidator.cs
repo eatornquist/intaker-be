@@ -14,5 +14,9 @@ public class UpdateTaskCommandValidator : AbstractValidator<UpdateTaskCommand>
 
         RuleFor(x => x.Description)
             .MaximumLength(2000);
+
+        RuleFor(x => x.StoryPoints)
+            .GreaterThanOrEqualTo(0)
+            .When(x => x.StoryPoints.HasValue);
     }
 }

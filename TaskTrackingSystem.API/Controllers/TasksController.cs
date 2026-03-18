@@ -119,7 +119,7 @@ public class TasksController : ControllerBase
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Update(Guid id, UpdateTaskRequest request, CancellationToken cancellationToken)
     {
-        var command = new UpdateTaskCommand(id, request.Title, request.Description, request.AssigneeId, request.Priority);
+        var command = new UpdateTaskCommand(id, request.Title, request.Description, request.AssigneeId, request.Priority, request.Type, request.StoryPoints);
         var result = await _sender.Send(command, cancellationToken);
         return Ok(result);
     }
@@ -191,7 +191,9 @@ public class TasksController : ControllerBase
 /// <param name="Description">The updated task description (optional).</param>
 /// <param name="AssigneeId">The user ID to assign the task to (optional, null to unassign).</param>
 /// <param name="Priority">The updated task priority (optional).</param>
-public record UpdateTaskRequest(string Title, string? Description, Guid? AssigneeId, string? Priority);
+/// <param name="Type">The updated task type (optional).</param>
+/// <param name="StoryPoints">The updated story points estimate (optional).</param>
+public record UpdateTaskRequest(string Title, string? Description, Guid? AssigneeId, string? Priority, string? Type, int? StoryPoints);
 
 /// <summary>
 /// Request body for updating a task's status (board column).

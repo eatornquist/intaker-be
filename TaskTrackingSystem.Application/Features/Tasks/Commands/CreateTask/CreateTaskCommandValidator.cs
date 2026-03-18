@@ -15,5 +15,9 @@ public class CreateTaskCommandValidator : AbstractValidator<CreateTaskCommand>
 
         RuleFor(x => x.SprintId)
             .NotEmpty();
+
+        RuleFor(x => x.StoryPoints)
+            .GreaterThanOrEqualTo(0)
+            .When(x => x.StoryPoints.HasValue);
     }
 }

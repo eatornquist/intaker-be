@@ -27,7 +27,9 @@ public class GetSprintBoardQueryHandler : IRequestHandler<GetSprintBoardQuery, S
             t.Title,
             t.AssigneeId,
             t.Assignee is not null ? $"{t.Assignee.FirstName} {t.Assignee.LastName}" : null,
-            t.Priority);
+            t.Priority,
+            t.Type,
+            t.StoryPoints);
 
         return new SprintBoardDto(
             sprint.Id,

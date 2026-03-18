@@ -12,4 +12,6 @@ public record BoardTaskDto(
     string Title,
     Guid? AssigneeId,
     string? AssigneeName,
-    string? Priority);
+    string? Priority,
+    string? Type,
+    int? StoryPoints);

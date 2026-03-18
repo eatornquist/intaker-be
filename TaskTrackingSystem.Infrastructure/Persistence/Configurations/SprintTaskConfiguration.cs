@@ -20,6 +20,9 @@ public class SprintTaskConfiguration : IEntityTypeConfiguration<SprintTask>
         builder.Property(t => t.Priority)
             .HasMaxLength(50);
 
+        builder.Property(t => t.Type)
+            .HasMaxLength(50);
+
         builder.Property(t => t.Status)
             .HasConversion<string>()
             .HasMaxLength(20);
